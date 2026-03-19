@@ -33,6 +33,7 @@ func New(conf config.CacheCfg) ICache {
 		arr := strings.Split(conf.Addr, ";")
 		op := &redis.UniversalOptions{
 			Addrs:    arr,
+			Username: conf.Username,
 			Password: conf.Password, // no password set
 		}
 		if conf.DB > 0 {
